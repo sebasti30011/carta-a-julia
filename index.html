@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta para Juliana</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: #0f1123;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        color: white;
+    }
+
+    /* Caja inicial */
+    .card-box {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 40px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px 25px;
+        border: none;
+        font-size: 18px;
+        border-radius: 30px;
+        background: linear-gradient(45deg, #ff7bf2, #c27bff);
+        color: white;
+        cursor: pointer;
+    }
+
+    /* Carta oculta */
+    #carta {
+        display: none;
+        position: absolute;
+        width: 80%;
+        max-width: 600px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 30px;
+        border-radius: 15px;
+        color: white;
+        backdrop-filter: blur(6px);
+        box-shadow: 0 0 20px rgba(255,255,255,0.2);
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.8); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Corazones */
+    .heart {
+        position: fixed;
+        font-size: 22px;
+        animation: floatUp 2s linear forwards;
+        color: #ff77b7;
+        pointer-events: none;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-150px) scale(2); opacity: 0; }
+    }
+</style>
+
+</head>
+<body>
+
+<!-- Música -->
+<audio id="bg-music" loop>
+    <source src="lover.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Caja principal -->
+<div class="card-box" id="inicio">
+    <h1>Tengo algo para ti</h1>
+    <button id="open-btn">Abrir carta</button>
+</div>
+
+<!-- Carta -->
+<div id="carta">
+    <h2>Para Juliana ❤️</h2>
+    <p>
+        Déjame ser el amor más bonito que has tenido, déjame amarte como nadie lo hizo, 
+        déjame entrar en tu vida como un torbellino, y arrasarte el corazón de alegría y amor.  
+        Tal vez no sea el mejor pintor, pero eres mi obra de arte favorita; tal vez no sea un astronauta, 
+        pero al verte pensé en la luna: llena de hermosura, brillante, única, pero inalcanzable para muchos.  
+        <br><br>
+        Me enamoré de ti no por tu físico, sino porque en mí nació un sentimiento hermoso.  
+        Me enamoré de tu esencia, de tu forma de ser, de cada detalle que solo tú tienes.  
+        Conocerte fue como escuchar una canción por primera vez y saber que sería mi favorita.  
+        <br><br>
+        Siempre te apoyaré, siempre buscaré alegrarte.  
+        Para mí significas más de lo que imaginas.  
+        Eres mi tesoro, mi alegría, y en ti llevo mi corazón. ❤️
+    </p>
+</div>
+
+<script>
+    const btn = document.getElementById("open-btn");
+    const carta = document.getElementById("carta");
+    const inicio = document.getElementById("inicio");
+    const audio = document.getElementById("bg-music");
+
+    btn.addEventListener("click", () => {
+
+        // Mostrar carta
+        carta.style.display = "block";
+        inicio.style.display = "none";
+
+        // Reproducir música cuando se presiona el botón
+        audio.volume = 0.7;
+        audio.play().catch(() => {
+            console.log("El navegador bloqueó el autoplay, pero se activó correctamente al hacer click.");
+        });
+
+        // Corazones animados
+        for (let i = 0; i < 20; i++) {
+            setTimeout(() => createHeart(), i * 100);
+        }
+    });
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.textContent = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.bottom = "0px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 2000);
+    }
+</script>
+
+</body>
+</html>
